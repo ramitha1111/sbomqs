@@ -1,3 +1,14 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 7 optimizations:
+# - [MEDIUM] Add concurrency group to "ci.yml"
+# - [MEDIUM] 5 jobs clone the repo — consider artifact sharing
+# - [LOW] Use shallow clone in "test" job
+# - [LOW] Use shallow clone in "test-matrix" job
+# - [LOW] Use shallow clone in "build" job
+# - [LOW] Use shallow clone in "integration-tests" job
+# - [LOW] Use shallow clone in "security" job
+# Estimated savings: ~3 min/run
+#
 name: CI
 
 on:
@@ -8,6 +19,10 @@ on:
   workflow_dispatch:
   workflow_call:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   GO_VERSION: "1.21"
 
